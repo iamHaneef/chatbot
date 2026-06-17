@@ -1,16 +1,90 @@
-# React + Vite
+# AI Conversation Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 📌 Overview
 
-Currently, two official plugins are available:
+A scalable conversational AI platform built using React and n8n.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The project focuses on combining modern frontend development with workflow automation to create intelligent, extensible chat experiences.
 
-## React Compiler
+This repository is currently under active development and will evolve through iterative feature additions, architecture improvements, and AI integrations.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Planned Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 🤖 Conversational AI
+
+- Interactive chat interface
+- AI-powered responses
+- Context-aware conversations
+
+### 🔄 Workflow Automation
+
+- n8n workflow integration
+- API orchestration
+- Automated response pipelines
+
+### 👤 User Experience
+
+- Responsive interface
+- Chat history
+- Session management
+
+### 📈 Future Enhancements
+
+- Authentication
+- Multi-user support
+- Custom AI agents
+- Knowledge base integration
+- Analytics dashboard
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+- React.js
+- Vite
+- JavaScript
+- Tailwind CSS
+
+### Automation
+
+- n8n
+
+### Future Backend
+
+- Node.js
+- Express.js
+- MongoDB
+
+---
+
+## 📂 Current Structure
+
+```bash
+src/
+public/
+
+ai-chatbot.json
+ai-chatbot-webhook.json
+```
+
+---
+
+## 🎯 Learning Objectives
+
+- React application architecture
+- Workflow automation with n8n
+- API integration
+- Conversational AI systems
+- Scalable frontend development
+
+---
+
+## 🚧 Project Status
+
+Active Development
+
+This project is being developed incrementally with a focus on maintainability, scalability, and practical AI workflow integration.
