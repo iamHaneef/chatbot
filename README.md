@@ -87,4 +87,4 @@ ai-chatbot-webhook.json
 
 Active Development
 
-This project is being developed incrementally with a focus on maintainability, scalability, and practical AI workflow integration.
+This project is being developed incrementally with a focus on maintainability, scalability, and practical AI workflow integration
