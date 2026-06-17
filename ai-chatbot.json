@@ -1,4 +1,5 @@
 {
+  "_comment": "Add the chat message received node to workflow at the beginning",
   "nodes": [
     {
       "parameters": {
