@@ -81,11 +81,23 @@ export default function App() {
         }),
       });
 
+      console.log("Status:", response.status);
+      console.log("OK:", response.ok);
+
       const data = await response.json();
+
       const botReply = data.output || "🤖 (No reply from n8n)";
 
-      setMessages((prev) => [...prev, { role: "bot", text: botReply }]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "bot",
+          text: botReply,
+        },
+      ]);
     } catch (error) {
+      console.error("Fetch Error:", error);
+
       setMessages((prev) => [
         ...prev,
         {
