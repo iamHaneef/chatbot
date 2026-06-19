@@ -103,7 +103,7 @@ export default function App() {
         ...prev,
         {
           role: "bot",
-          text: "❌ Unable to connect to the n8n server. Please check your workflow.",
+          text: "❌ Unable to connect to the n8n server. Please check your workflow",
         },
       ]);
     } finally {
