@@ -120,10 +120,8 @@ export default function App() {
       {/* Header */}
       <header className="chat-header">
         <div className="header-left">
-          <div className="title">🤖 n8n Chatbot</div>
-          <div className="subtitle">
-            Session: {sessionId.slice(0, 8)}...
-          </div>
+          <div className="title">AI ASSISTANT</div>
+          {/* <div className="subtitle">Session: {sessionId.slice(0, 8)}...</div> */}
         </div>
 
         {/* Theme controls */}
@@ -187,19 +185,14 @@ export default function App() {
             onKeyDown={handleKeyPress}
             className="chat-input"
           />
-          <button
-            onClick={sendMessage}
-            disabled={loading}
-            className="send-btn"
-          >
+          <button onClick={sendMessage} disabled={loading} className="send-btn">
             Send
           </button>
         </div>
 
         {/* small hint about current mode */}
         <div className="mode-info">
-          Mode:{" "}
-          <span>{theme === "dark" ? "Dark" : "Light"}</span>
+          Mode: <span>{theme === "dark" ? "Dark" : "Light"}</span>
           {highContrast ? " • High Contrast" : ""}
         </div>
       </div>
