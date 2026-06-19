@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import "./App.css";
 
 // ✅ Get webhook URL from .env (or hardcode for local testing)
 const WEBHOOK_URL = "http://localhost:5678/webhook/n8n";
@@ -114,73 +115,24 @@ export default function App() {
     if (e.key === "Enter") sendMessage();
   };
 
-  // small helpers for theme-aware classes
-  const userBubbleClasses = `max-w-[75%] p-3 rounded-2xl text-sm leading-relaxed prose prose-sm ${
-    highContrast
-      ? theme === "dark"
-        ? "bg-blue-500 text-white rounded-br-none shadow-lg"
-        : "bg-blue-600 text-white rounded-br-none shadow"
-      : theme === "dark"
-        ? "bg-blue-600 text-white rounded-br-none"
-        : "bg-blue-600 text-white rounded-br-none"
-  }`;
-
-  const botBubbleClasses = `max-w-[75%] p-3 rounded-2xl text-sm leading-relaxed prose prose-sm ${
-    highContrast
-      ? theme === "dark"
-        ? "bg-gray-700 text-white rounded-bl-none shadow-lg"
-        : "bg-gray-100 text-gray-900 rounded-bl-none shadow"
-      : theme === "dark"
-        ? "bg-gray-800 text-gray-100 rounded-bl-none"
-        : "bg-gray-200 text-gray-900 rounded-bl-none"
-  }`;
-
-  const containerBg =
-    theme === "dark"
-      ? highContrast
-        ? "bg-gray-900"
-        : "bg-gray-900"
-      : "bg-gray-50";
-  const headerBg =
-    theme === "dark"
-      ? highContrast
-        ? "bg-gray-800"
-        : "bg-white/5 dark:bg-gray-800"
-      : "bg-white";
-  const inputBg =
-    theme === "dark"
-      ? highContrast
-        ? "bg-gray-800"
-        : "bg-gray-700/30 dark:bg-gray-700"
-      : "bg-white";
-  const inputText = theme === "dark" ? "text-white" : "text-gray-900";
-
   return (
-    // root wrapper doesn't need explicit 'dark' because we toggle documentElement class,
-    // but we'll keep outer container themed for additional classes
-    <div
-      className={`flex flex-col h-screen ${containerBg} transition-colors duration-200`}
-    >
+    <div className={`app ${theme} ${highContrast ? "high-contrast" : ""}`}>
       {/* Header */}
-      <header
-        className={`flex items-center justify-between px-4 py-3 shadow ${headerBg} ${theme === "dark" ? "text-gray-100" : "text-gray-700"}`}
-      >
-        <div>
-          <div className="text-lg font-semibold">🤖 n8n Chatbot</div>
-          <div className="text-xs text-gray-400">
+      <header className="chat-header">
+        <div className="header-left">
+          <div className="title">🤖 n8n Chatbot</div>
+          <div className="subtitle">
             Session: {sessionId.slice(0, 8)}...
           </div>
         </div>
 
         {/* Theme controls */}
-        <div className="flex items-center space-x-3">
+        <div className="header-right">
           {/* High contrast toggle */}
           <button
             title="Toggle high contrast"
             onClick={() => setHighContrast((s) => !s)}
-            className={`px-2 py-1 rounded-md text-sm border ${
-              highContrast ? "border-yellow-400" : "border-transparent"
-            } ${theme === "dark" ? "text-gray-100" : "text-gray-700"} hover:opacity-80`}
+            className={`contrast-btn ${highContrast ? "active" : ""}`}
           >
             {highContrast ? "⚡ Contrast" : "⚡"}
           </button>
@@ -189,7 +141,7 @@ export default function App() {
           <button
             title="Toggle dark mode"
             onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-            className="px-3 py-1 rounded-md bg-transparent border hover:bg-white/5"
+            className="theme-btn"
           >
             {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
           </button>
@@ -197,18 +149,12 @@ export default function App() {
       </header>
 
       {/* Chat Section */}
-      <main className="flex-1 overflow-y-auto p-4">
+      <main className="chat-main">
         {messages.map((msg, idx) => (
-          <div
-            key={idx}
-            className={`flex mb-4 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-          >
+          <div key={idx} className={`message-row ${msg.role}`}>
             <div
-              className={
-                msg.role === "user" ? userBubbleClasses : botBubbleClasses
-              }
+              className={`message-bubble ${msg.role} ${theme} ${highContrast ? "high-contrast" : ""}`}
             >
-              {/* prose classes adapt to dark automatically via the 'prose' + tailwind's prose-invert if needed */}
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {msg.text}
               </ReactMarkdown>
@@ -217,17 +163,11 @@ export default function App() {
         ))}
 
         {loading && (
-          <div className="flex items-center space-x-2 text-gray-400 text-sm">
-            <div className="flex space-x-1">
-              <div className="w-2 h-2 rounded-full animate-bounce bg-current opacity-60"></div>
-              <div
-                className="w-2 h-2 rounded-full animate-bounce bg-current opacity-60"
-                style={{ animationDelay: "0.08s" }}
-              ></div>
-              <div
-                className="w-2 h-2 rounded-full animate-bounce bg-current opacity-60"
-                style={{ animationDelay: "0.16s" }}
-              ></div>
+          <div className="typing-indicator">
+            <div className="typing-dots">
+              <div className="typing-dot"></div>
+              <div className="typing-dot"></div>
+              <div className="typing-dot"></div>
             </div>
             <span>Bot is typing...</span>
           </div>
@@ -237,33 +177,29 @@ export default function App() {
       </main>
 
       {/* Input Section */}
-      <div
-        className={`p-3 border-t ${theme === "dark" ? "border-gray-700" : "border-gray-200"} bg-white/5`}
-      >
-        <div className="flex gap-2">
+      <div className="input-section">
+        <div className="input-wrapper">
           <input
             type="text"
             placeholder="Type your message..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyPress}
-            className={`flex-1 p-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${inputBg} ${inputText}`}
+            className="chat-input"
           />
           <button
             onClick={sendMessage}
             disabled={loading}
-            className={`ml-2 px-4 py-2 rounded-lg ${highContrast ? "bg-yellow-500 text-black" : "bg-blue-600 text-white"} hover:opacity-95 disabled:opacity-50`}
+            className="send-btn"
           >
             Send
           </button>
         </div>
 
         {/* small hint about current mode */}
-        <div className="mt-2 text-xs text-gray-400">
+        <div className="mode-info">
           Mode:{" "}
-          <span className="font-medium">
-            {theme === "dark" ? "Dark" : "Light"}
-          </span>
+          <span>{theme === "dark" ? "Dark" : "Light"}</span>
           {highContrast ? " • High Contrast" : ""}
         </div>
       </div>
