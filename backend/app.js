@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import User from "./mongo.js";
 
+//just for check git
+
 const app = express();
 
 app.use(cors());
