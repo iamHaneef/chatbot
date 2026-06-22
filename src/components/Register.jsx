@@ -20,7 +20,9 @@ function Register() {
           password,
         })
         .then((res) => {
-          if (res.data == "exist") {
+          if (res.data == "emptyfields") {
+            alert("Please fill all fields");
+          } else if (res.data == "exist") {
             alert("User already registered");
           } else if (res.data == "notexist") {
             history("/chat", { state: { id: email } });

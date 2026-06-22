@@ -16,6 +16,9 @@ app.get("/", (req, res) => {
 
 app.post("/register", async (req, res) => {
   const { email, password } = req.body;
+  if (!email || !password) {
+    return res.json("emptyfields");
+  }
 
   try {
     const existingUser = await User.findOne({ email });
@@ -40,6 +43,9 @@ app.post("/register", async (req, res) => {
 
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
+  if (!email || !password) {
+    return res.json("emptyfields");
+  }
 
   try {
     const existingUser = await User.findOne({ email });

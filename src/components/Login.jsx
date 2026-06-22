@@ -19,7 +19,9 @@ const Login = () => {
           password,
         })
         .then((res) => {
-          if (res.data == "exist") {
+          if (res.data == "emptyfields") {
+            alert("Please fill all fields");
+          } else if (res.data == "exist") {
             history("/chat", { state: { id: email } });
           } else if (res.data == "notexist") {
             alert("user not register");
