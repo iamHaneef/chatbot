@@ -1,6 +1,10 @@
 import express from "express";
 import cors from "cors";
+import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import User from "./mongo.js";
+
+const JWT_SECRET = "my_super_secret_key";
 
 const app = express();
 
@@ -53,10 +57,14 @@ app.post("/register", async (req, res) => {
       return res.json("exist");
     }
 
+    //bcrypt the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+    console.log(hashedPassword);
+
     await User.create({
       username,
       email,
-      password,
+      password: hashedPassword,
     });
 
     return res.json("notexist");
@@ -89,14 +97,35 @@ app.post("/login", async (req, res) => {
       return res.json("notexist");
     }
 
-    if (existingUser.password !== password) {
+    //compare the bcrypt password with user plain text password
+    const isPasswordCorrect = await bcrypt.compare(
+      password, // user pass
+      existingUser.password, // hashed pass
+    );
+
+    if (!isPasswordCorrect) {
       return res.json("wrongpassword");
     }
+
+    //Create JWT Token After Successful Login
+    const token = jwt.sign(
+      {
+        userId: existingUser._id,
+        email: existingUser.email,
+      },
+      JWT_SECRET,
+      {
+        expiresIn: "1h",
+      },
+    );
+
+    console.log(token);
 
     return res.json({
       status: "exist",
       username: existingUser.username,
       email: existingUser.email,
+      token,
     });
   } catch (error) {
     console.log(error);

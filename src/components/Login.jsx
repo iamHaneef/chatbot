@@ -29,6 +29,7 @@ const Login = () => {
           } else if (res.data.status === "exist") {
             localStorage.setItem("username", res.data.username);
             localStorage.setItem("email", res.data.email);
+            localStorage.setItem("token", res.data.token);
 
             history("/chat", {
               state: {
