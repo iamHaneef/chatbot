@@ -2,41 +2,81 @@
 
 ## 📌 Overview
 
-A scalable conversational AI platform built using React and n8n.
+A full-stack conversational AI platform built with React, Express, MongoDB, and n8n.
 
-The project focuses on combining modern frontend development with workflow automation to create intelligent, extensible chat experiences.
+The project combines modern frontend development, secure user authentication, workflow automation, and AI-powered conversations to create an extensible chatbot platform.
 
-This repository is currently under active development and will evolve through iterative feature additions, architecture improvements, and AI integrations.
+The application is being developed incrementally with a strong focus on scalability, maintainability, security, and real-world software engineering practices.
 
 ---
 
-## 🚀 Planned Features
+## 🚀 Current Features
 
 ### 🤖 Conversational AI
 
 - Interactive chat interface
-- AI-powered responses
-- Context-aware conversations
+- AI-powered responses through n8n workflows
+- Session-based conversation handling
+- Real-time chatbot interaction
+
+### 🔐 Authentication System
+
+- User Registration
+- User Login
+- Username-based identity
+- Email validation
+- Password validation
+- Duplicate account prevention
+- bcrypt password hashing
+- bcrypt password verification
+- JWT token generation
+- JWT token storage
+- Protected chat route
+- Secure logout functionality
+
+### 👤 User Experience
+
+- Responsive chat interface
+- Dark mode support
+- High contrast accessibility mode
+- Persistent user session
+- Username display in chat header
 
 ### 🔄 Workflow Automation
 
 - n8n workflow integration
-- API orchestration
-- Automated response pipelines
+- Webhook-based AI communication
+- Extensible automation architecture
 
-### 👤 User Experience
+---
 
-- Responsive interface
-- Chat history
-- Session management
+## 🚧 In Development
 
-### 📈 Future Enhancements
+### Authentication Enhancements
 
-- Authentication
-- Multi-user support
+- JWT verification middleware
+- Backend route protection
+- Token validation
+
+### Chat Features
+
+- User-specific chat history
+- Persistent conversations
+- Conversation management
+- Chat sidebar
+
+### Account Features
+
+- User settings
+- Account management
+- Profile management
+
+### AI Enhancements
+
+- Memory-aware conversations
+- Context retention
 - Custom AI agents
 - Knowledge base integration
-- Analytics dashboard
 
 ---
 
@@ -46,40 +86,87 @@ This repository is currently under active development and will evolve through it
 
 - React.js
 - Vite
+- React Router
+- Axios
 - JavaScript
-- Tailwind CSS
+- CSS
+
+### Backend
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+
+### Authentication
+
+- bcrypt
+- JSON Web Token (JWT)
 
 ### Automation
 
 - n8n
 
-### Future Backend
-
-- Node.js
-- Express.js
-- MongoDB
-
 ---
 
-## 📂 Current Structure
+## 📂 Project Structure
 
 ```bash
-src/
-public/
+frontend/
+├── src/
+│   ├── components/
+│   ├── services/
+│   ├── utils/
+│   └── App.jsx
 
-ai-chatbot.json
-ai-chatbot-webhook.json
+backend/
+├── app.js
+├── mongo.js
+└── package.json
 ```
 
 ---
 
 ## 🎯 Learning Objectives
 
-- React application architecture
+- Full-stack application development
+- Authentication and authorization
+- JWT-based security
+- Password hashing with bcrypt
+- MongoDB data modeling
+- REST API development
 - Workflow automation with n8n
-- API integration
-- Conversational AI systems
-- Scalable frontend development
+- Conversational AI architecture
+
+---
+
+## 📈 Development Roadmap
+
+### Phase 1 — Authentication & Core Chat
+
+- [x] User Registration
+- [x] User Login
+- [x] Username Integration
+- [x] bcrypt Password Hashing
+- [x] JWT Token Generation
+- [x] Protected Frontend Routes
+- [x] Logout Functionality
+- [ ] JWT Verification Middleware
+
+### Phase 2 — User-Centric Features
+
+- [ ] Chat History
+- [ ] Conversation Persistence
+- [ ] Sidebar Navigation
+- [ ] Settings Page
+- [ ] Account Management
+
+### Phase 3 — AI Platform Expansion
+
+- [ ] Memory System
+- [ ] Multi-Conversation Support
+- [ ] Custom AI Agents
+- [ ] Knowledge Base Integration
 
 ---
 
@@ -87,4 +174,10 @@ ai-chatbot-webhook.json
 
 Active Development
 
-This project is being developed incrementally with a focus on maintainability, scalability, and practical AI workflow integration
+Current Milestone:
+
+Authentication System (Phase 1) — ~90% Complete
+
+Next Target:
+
+JWT Verification Middleware (Backend Authentication Validation)
