@@ -3,10 +3,10 @@ import axios from "axios"; //POST LOCALHOST
 import { Link, useNavigate } from "react-router-dom";
 
 function Register() {
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const history = useNavigate();
-  //const [formData, setFormData] = useState({ uname: '', email: '', upw: '', upw2: '' });
   //  const [error, setError] = useState('');
   //const [name, setName] = useState('');
 
@@ -16,12 +16,23 @@ function Register() {
     try {
       await axios
         .post("http://localhost:8000/register", {
+          username,
           email,
           password,
         })
         .then((res) => {
           if (res.data == "emptyfields") {
             alert("Please fill all fields");
+          } else if (res.data == "shortusername") {
+            alert("Username must be at least 3 characters");
+          } else if (res.data == "longusername") {
+            alert("Username cannot exceed 20 characters");
+          } else if (res.data == "invalidusername") {
+            alert("Username can contain only letters, numbers and underscore");
+          } else if (res.data == "invalidemail") {
+            alert("Please enter a valid email");
+          } else if (res.data == "shortpassword") {
+            alert("Password must be at least 6 characters");
           } else if (res.data == "exist") {
             alert("User already registered");
           } else if (res.data == "notexist") {
@@ -43,6 +54,14 @@ function Register() {
       <form action="POST">
         {/* <img src={`${process.env.PUBLIC_URL}/images/user.png`} className="old" alt="User" /> */}
         <h1>Register Here</h1>
+        <p>Username</p>
+        <input
+          type="text" //value={username}
+          onChange={(e) => {
+            setUsername(e.target.value);
+          }}
+          placeholder="Enter Username"
+        />
         <p>Email</p>
         <input
           type="email"

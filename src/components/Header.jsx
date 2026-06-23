@@ -3,11 +3,13 @@ export default function Header({
   setTheme,
   highContrast,
   setHighContrast,
+  username,
 }) {
   return (
     <header className="chat-header">
       <div className="header-left">
         <div className="title">AI ASSISTANT</div>
+        <div className="title">{username}</div>
         {/* <div className="subtitle">Session: {sessionId.slice(0, 8)}...</div> */}
       </div>
 

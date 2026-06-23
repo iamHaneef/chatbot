@@ -19,12 +19,25 @@ const Login = () => {
           password,
         })
         .then((res) => {
+          console.log(res.data);
           if (res.data == "emptyfields") {
             alert("Please fill all fields");
-          } else if (res.data == "exist") {
-            history("/chat", { state: { id: email } });
+          } else if (res.data == "invalidemail") {
+            alert("Please enter a valid email");
+          } else if (res.data == "wrongpassword") {
+            alert("Wrong Password");
+          } else if (res.data.status === "exist") {
+            localStorage.setItem("username", res.data.username);
+            localStorage.setItem("email", res.data.email);
+
+            history("/chat", {
+              state: {
+                username: res.data.username,
+                email: res.data.email,
+              },
+            });
           } else if (res.data == "notexist") {
-            alert("user not register");
+            alert("User not registered");
           }
         })
         .catch((e) => {

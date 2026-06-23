@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import "../App.css";
 
 import { getSessionId } from "../utils/session";
@@ -13,7 +14,12 @@ const THEME_KEY = "ui_theme"; // 'light' or 'dark'
 const CONTRAST_KEY = "ui_high_contrast"; // 'true' or 'false'
 
 export default function ChatPage() {
+  const location = useLocation();
+  const username = location.state?.username || localStorage.getItem("username");
+
+  console.log(location.state);
   const [messages, setMessages] = useState([
+    // Initial Message show
     {
       role: "bot",
       text: "👋 **Hello!** I am your *n8n chatbot*.\n\nLet's get started! Type your question below. 🚀",
@@ -100,7 +106,8 @@ export default function ChatPage() {
         setTheme={setTheme}
         highContrast={highContrast}
         setHighContrast={setHighContrast}
-        sessionId={sessionId}
+        // sessionId={sessionId}
+        username={username}
       />
 
       <ChatWindow
