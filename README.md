@@ -142,42 +142,107 @@ backend/
 
 ## 📈 Development Roadmap
 
-### Phase 1 — Authentication & Core Chat
+### Phase 1 — Authentication & Core Foundation
 
 - [x] User Registration
 - [x] User Login
-- [x] Username Integration
+- [x] Username-Based Identity
+- [x] Email Validation
+- [x] Password Validation
+- [x] Duplicate Account Prevention
 - [x] bcrypt Password Hashing
+- [x] bcrypt Password Verification
 - [x] JWT Token Generation
+- [x] JWT Token Storage
 - [x] Protected Frontend Routes
 - [x] Logout Functionality
 - [ ] JWT Verification Middleware
 
-### Phase 2 — User-Centric Features
+---
 
-- [ ] Chat History
-- [ ] Conversation Persistence
-- [ ] Sidebar Navigation
-- [ ] Settings Page
-- [ ] Account Management
+### Phase 2 — Real Chat System
 
-### Phase 3 — AI Platform Expansion
+#### Conversation Management
 
-- [ ] Memory System
-- [ ] Multi-Conversation Support
-- [ ] Custom AI Agents
-- [ ] Knowledge Base Integration
+- [ ] Design Conversation Schema
+- [ ] Store User Messages in MongoDB
+- [ ] Store AI Responses in MongoDB
+- [ ] Load Conversation History
+- [ ] Restore Conversations After Refresh
+
+#### Chat Navigation
+
+- [ ] New Chat Functionality
+- [ ] Conversation ID Management
+- [ ] Sidebar Layout (30% / 70%)
+- [ ] Chat History List
+- [ ] Open Previous Conversations
+- [ ] Delete Conversations
 
 ---
 
-## 🚧 Project Status
+### Phase 3 — Production-Level User Interface
 
-Active Development
+#### Authentication Pages
 
-Current Milestone:
+- [ ] Professional Login Page
+- [ ] Professional Register Page
+- [ ] Responsive Authentication Layout
 
-Authentication System (Phase 1) — ~90% Complete
+#### AI Chat Interface
 
-Next Target:
+- [ ] ChatGPT/Claude Inspired Layout
+- [ ] Improved Header Design
+- [ ] Improved Sidebar Design
+- [ ] Better Message Styling
+- [ ] Message Avatars
+- [ ] Auto-Growing Input Box
+- [ ] Typing Indicators
+- [ ] Loading States
+- [ ] Improved Markdown Rendering
+- [ ] Mobile Responsiveness
+- [ ] Accessibility Improvements
 
-JWT Verification Middleware (Backend Authentication Validation)
+---
+
+### Phase 4 — User Features & Account Management
+
+#### User Profile
+
+- [ ] Profile Section
+- [ ] User Information Panel
+- [ ] Profile Editing
+
+#### Account Management
+
+- [ ] Settings Page
+- [ ] Account Preferences
+- [ ] Theme Preferences
+- [ ] Account Switching
+- [ ] Session Management
+- [ ] Enhanced Logout Experience
+
+---
+
+### Phase 5 — Advanced AI Platform
+
+#### AI Memory System
+
+- [ ] Persistent Memory
+- [ ] Context Retention
+- [ ] Long-Term Conversation Memory
+
+#### AI Expansion
+
+- [ ] Custom AI Agents
+- [ ] Multi-Agent Workflows
+- [ ] Knowledge Base Integration
+- [ ] Document-Aware Conversations
+- [ ] Personalized AI Experiences
+
+#### Platform Enhancements
+
+- [ ] Analytics Dashboard
+- [ ] Usage Metrics
+- [ ] Performance Monitoring
+- [ ] Scalable Architecture Improvements
