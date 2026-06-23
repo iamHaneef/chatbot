@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import "../App.css";
 
 import { getSessionId } from "../utils/session";
@@ -15,6 +15,7 @@ const CONTRAST_KEY = "ui_high_contrast"; // 'true' or 'false'
 
 export default function ChatPage() {
   const location = useLocation();
+  const navigate = useNavigate();
   const username = location.state?.username || localStorage.getItem("username");
 
   console.log(location.state);
@@ -28,6 +29,22 @@ export default function ChatPage() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/");
+    }
+  }, [navigate]);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    localStorage.removeItem("email");
+
+    navigate("/");
+  };
 
   // session id
   const sessionId = getSessionId();
@@ -108,6 +125,7 @@ export default function ChatPage() {
         setHighContrast={setHighContrast}
         // sessionId={sessionId}
         username={username}
+        onLogout={handleLogout}
       />
 
       <ChatWindow
