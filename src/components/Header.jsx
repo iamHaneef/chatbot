@@ -2,7 +2,7 @@ export default function Header({
   theme,
   setTheme,
   highContrast,
-  setHighContrast,
+  setHighContrast,    
   username,
 }) {
   return (
