@@ -156,7 +156,7 @@ backend/
 - [x] JWT Token Storage
 - [x] Protected Frontend Routes
 - [x] Logout Functionality
-- [ ] JWT Verification Middleware
+- [x] JWT Verification Middleware
 
 ---
 
