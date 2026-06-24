@@ -160,14 +160,14 @@ backend/
 
 ---
 
-PHASE 2 — REAL CHAT SYSTEM
+### Phase 2 — Real Chat System
 
-[ ] Conversation Schema
-[ ] Conversation Ownership
-[ ] New Chat
-[ ] Store User Message
-[ ] Store AI Response
-[ ] Load Messages
-[ ] Restore After Refresh
-[ ] Chat History
-[ ] Delete Chat
+- [ ] Conversation Schema
+- [ ] Conversation Ownership
+- [ ] New Chat
+- [ ] Store User Message
+- [ ] Store AI Response
+- [ ] Load Messages
+- [ ] Restore After Refresh
+- [ ] Chat History
+- [ ] Delete Chat
