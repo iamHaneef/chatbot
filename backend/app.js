@@ -6,6 +6,24 @@ import User from "./mongo.js";
 
 const JWT_SECRET = "my_super_secret_key";
 
+const verifyToken = (req, res, next) => {
+  const token = req.headers.authorization;
+
+  if (!token) {
+    return res.status(401).json("No Token");
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    req.user = decoded;
+
+    next();
+  } catch (error) {
+    return res.status(401).json("Invalid Token");
+  }
+};
+
 const app = express();
 
 app.use(cors());
@@ -131,6 +149,14 @@ app.post("/login", async (req, res) => {
     console.log(error);
     return res.status(500).json("error");
   }
+});
+
+// verify the token in postman by /verify url
+app.get("/verify", verifyToken, (req, res) => {
+  return res.json({
+    message: "Token Valid",
+    user: req.user,
+  });
 });
 
 app.listen(8000, () => {
