@@ -3,11 +3,17 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "../App.css";
 
 import { getSessionId, createNewSession } from "../utils/session";
-import { sendChatMessage, loadConversation } from "../services/chatService";
+
+import {
+  sendChatMessage,
+  loadConversation,
+  loadConversations,
+} from "../services/chatService";
 
 import Header from "./Header";
 import ChatWindow from "./ChatWindow";
 import ChatInput from "./ChatInput";
+import ChatSidebar from "./ChatSidebar";
 
 // persistent theme keys  `
 const THEME_KEY = "ui_theme"; // 'light' or 'dark'
@@ -18,7 +24,7 @@ export default function ChatPage() {
   const navigate = useNavigate();
   const username = location.state?.username || localStorage.getItem("username");
 
-  console.log(location.state);
+  //console.log(location.state);
   const initialMessages = [
     {
       role: "bot",
@@ -28,8 +34,12 @@ export default function ChatPage() {
   const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+
+  //this state is set for list all the history of all chats belongs to one user
+  const [conversations, setConversations] = useState([]);
   const chatEndRef = useRef(null);
 
+  //To check the token for auth
   useEffect(() => {
     const token = localStorage.getItem("token");
 
@@ -53,6 +63,11 @@ export default function ChatPage() {
 
     setSessionId(newSessionId);
     setMessages(initialMessages);
+  };
+
+  //  Get a unique chat session id for chat sidebar click
+  const handleConversationSelect = (sessionId) => {
+    setSessionId(sessionId);
   };
 
   // Active conversation session
@@ -121,6 +136,8 @@ export default function ChatPage() {
     }
   };
 
+  console.log(conversations);
+
   useEffect(() => {
     const fetchConversation = async () => {
       try {
@@ -139,6 +156,21 @@ export default function ChatPage() {
     fetchConversation();
   }, [sessionId]);
 
+  //Load the All conversation list from the backend
+  useEffect(() => {
+    const fetchConversations = async () => {
+      try {
+        const data = await loadConversations();
+
+        setConversations(data.conversations);
+      } catch (error) {
+        console.error("Failed to load conversations:", error);
+      }
+    };
+
+    fetchConversations();
+  }, []);
+
   const handleKeyPress = (e) => {
     if (e.key === "Enter") sendMessage();
   };
@@ -154,6 +186,11 @@ export default function ChatPage() {
         username={username}
         onLogout={handleLogout}
         onNewChat={handleNewChat}
+      />
+
+      <ChatSidebar
+        conversations={conversations}
+        onConversationSelect={handleConversationSelect}
       />
 
       <ChatWindow

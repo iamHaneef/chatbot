@@ -39,3 +39,17 @@ export const loadConversation = async (sessionId) => {
 
   return data;
 };
+
+export const loadConversations = async () => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch("http://localhost:8000/conversations", {
+    headers: {
+      Authorization: token,
+    },
+  });
+
+  const data = await response.json();
+
+  return data;
+};

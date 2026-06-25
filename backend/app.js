@@ -245,6 +245,27 @@ app.get("/conversation/:sessionId", verifyToken, async (req, res) => {
   }
 });
 
+//Backend API to List Conversations
+app.get("/conversations", verifyToken, async (req, res) => {
+  const userId = req.user.userId;
+
+  try {
+    const conversations = await Conversation.find({ userId })
+      .select("title sessionId updatedAt")
+      .sort({ updatedAt: -1 });
+
+    return res.json({
+      conversations,
+    });
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      error: "Failed to load conversations",
+    });
+  }
+});
+
 app.listen(8000, () => {
   console.log("Server Running On Port 8000");
 });
