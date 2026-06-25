@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import "../App.css";
 
 import { getSessionId, createNewSession } from "../utils/session";
-import { sendChatMessage } from "../services/chatService";
+import { sendChatMessage, loadConversation } from "../services/chatService";
 
 import Header from "./Header";
 import ChatWindow from "./ChatWindow";
@@ -120,6 +120,24 @@ export default function ChatPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const fetchConversation = async () => {
+      try {
+        const data = await loadConversation(sessionId);
+
+        if (data.messages.length > 0) {
+          setMessages(data.messages);
+        } else {
+          setMessages(initialMessages);
+        }
+      } catch (error) {
+        console.error("Failed to load conversation:", error);
+      }
+    };
+
+    fetchConversation();
+  }, [sessionId]);
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") sendMessage();

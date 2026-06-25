@@ -167,7 +167,7 @@ backend/
 - [x] New Chat
 - [x] Store User Message
 - [x] Store AI Response
-- [ ] Load Messages
-- [ ] Restore After Refresh
+- [x] Load Messages
+- [x] Restore After Refresh
 - [ ] Chat History
 - [ ] Delete Chat

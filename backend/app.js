@@ -216,6 +216,35 @@ app.post("/chat", verifyToken, async (req, res) => {
   }
 });
 
+//backend to run the current messages after refresh the browser
+app.get("/conversation/:sessionId", verifyToken, async (req, res) => {
+  const userId = req.user.userId;
+  const { sessionId } = req.params;
+
+  try {
+    const conversation = await Conversation.findOne({
+      userId,
+      sessionId,
+    });
+
+    if (!conversation) {
+      return res.json({
+        messages: [],
+      });
+    }
+
+    return res.json({
+      messages: conversation.messages,
+    });
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      error: "Failed to load conversation",
+    });
+  }
+});
+
 app.listen(8000, () => {
   console.log("Server Running On Port 8000");
 });

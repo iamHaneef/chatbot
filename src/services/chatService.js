@@ -22,3 +22,20 @@ export const sendChatMessage = async (sessionId, message) => {
   const data = await response.json();
   return data;
 };
+
+export const loadConversation = async (sessionId) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(
+    `http://localhost:8000/conversation/${sessionId}`,
+    {
+      headers: {
+        Authorization: token,
+      },
+    },
+  );
+
+  const data = await response.json();
+
+  return data;
+};
