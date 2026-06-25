@@ -5,6 +5,7 @@ export default function Header({
   setHighContrast,
   username,
   onLogout,
+  onNewChat,
 }) {
   return (
     <header className="chat-header">
@@ -16,11 +17,13 @@ export default function Header({
 
       {/* Theme controls */}
       <div className="header-right">
-        {/* High contrast toggle */}
-        <button
-          className={`contrast-btn ${highContrast ? "active" : ""}`}
-          onClick={onLogout}
-        >
+        {/* NEW CHAT */}
+        <button className="theme-btn" onClick={onNewChat}>
+          New Chat
+        </button>
+
+        {/* LOG OUT */}
+        <button className="theme-btn" onClick={onLogout}>
           Logout
         </button>
         <button

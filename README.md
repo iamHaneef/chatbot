@@ -164,9 +164,9 @@ backend/
 
 - [x] Conversation Schema
 - [x] Conversation Ownership
-- [ ] New Chat
-- [ ] Store User Message
-- [ ] Store AI Response
+- [x] New Chat
+- [x] Store User Message
+- [x] Store AI Response
 - [ ] Load Messages
 - [ ] Restore After Refresh
 - [ ] Chat History

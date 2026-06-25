@@ -165,11 +165,48 @@ app.get("/verify", verifyToken, (req, res) => {
 //backend for handle n8n
 app.post("/chat", verifyToken, async (req, res) => {
   const { session_id, message } = req.body;
+
+  //for make a call to conversation schema to add session id with message
+  const userId = req.user.userId;
+
+  let conversation = await Conversation.findOne({
+    userId,
+    sessionId: session_id,
+  });
+
+  if (!conversation) {
+    conversation = await Conversation.create({
+      userId,
+      sessionId: session_id,
+      title: "New Chat",
+      messages: [],
+    });
+  }
+
+  //Now we push the message into the conversation schema:
+
+  conversation.messages.push({
+    role: "user",
+    text: message,
+  });
+
+  await conversation.save();
+
   try {
     const response = await axios.post("http://localhost:5678/webhook/n8n", {
       session_id,
       message,
     });
+
+    const botReply = response.data.output || "🤖 (No reply from n8n)";
+
+    conversation.messages.push({
+      role: "bot",
+      text: botReply,
+    });
+
+    await conversation.save();
+
     return res.json(response.data);
   } catch (error) {
     console.log(error.message);

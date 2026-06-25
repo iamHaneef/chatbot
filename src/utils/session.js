@@ -20,6 +20,5 @@ export const getSessionId = () => {
 export const createNewSession = () => {
   const newId = generateSessionId();
   localStorage.setItem("chat_session_id", newId);
-
   return newId;
 };

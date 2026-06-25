@@ -19,6 +19,11 @@ const conversationSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
+    sessionId: {
+      // it must be unique for implementing the new chat
+      type: String,
+      required: true,
+    },
 
     title: {
       type: String,

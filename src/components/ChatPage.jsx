@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../App.css";
 
-import { getSessionId } from "../utils/session";
+import { getSessionId, createNewSession } from "../utils/session";
 import { sendChatMessage } from "../services/chatService";
 
 import Header from "./Header";
@@ -19,13 +19,13 @@ export default function ChatPage() {
   const username = location.state?.username || localStorage.getItem("username");
 
   console.log(location.state);
-  const [messages, setMessages] = useState([
-    // Initial Message show
+  const initialMessages = [
     {
       role: "bot",
       text: "👋 **Hello!** I am your *n8n chatbot*.\n\nLet's get started! Type your question below. 🚀",
     },
-  ]);
+  ];
+  const [messages, setMessages] = useState(initialMessages);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef(null);
@@ -38,12 +38,21 @@ export default function ChatPage() {
     }
   }, [navigate]);
 
+  //when user logout from the chat
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("username");
     localStorage.removeItem("email");
 
     navigate("/");
+  };
+
+  //when new user enter the chat
+  const handleNewChat = () => {
+    const newSessionId = createNewSession();
+
+    setSessionId(newSessionId);
+    setMessages(initialMessages);
   };
 
   // Active conversation session
@@ -126,6 +135,7 @@ export default function ChatPage() {
         // sessionId={sessionId}
         username={username}
         onLogout={handleLogout}
+        onNewChat={handleNewChat}
       />
 
       <ChatWindow
