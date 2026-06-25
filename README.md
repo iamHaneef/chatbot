@@ -162,8 +162,8 @@ backend/
 
 ### Phase 2 — Real Chat System
 
-- [ ] Conversation Schema
-- [ ] Conversation Ownership
+- [x] Conversation Schema
+- [x] Conversation Ownership
 - [ ] New Chat
 - [ ] Store User Message
 - [ ] Store AI Response
