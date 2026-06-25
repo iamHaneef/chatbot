@@ -1,11 +1,14 @@
 import express from "express";
 import cors from "cors";
+import axios from "axios";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import User from "./mongo.js";
+import User from "./models/User.js";
+import Conversation from "./models/Conversation.js";
 
 const JWT_SECRET = "my_super_secret_key";
 
+// we just verify the token if there is no token then declare it as Unauth user and stop the chat.
 const verifyToken = (req, res, next) => {
   const token = req.headers.authorization;
 
@@ -157,6 +160,23 @@ app.get("/verify", verifyToken, (req, res) => {
     message: "Token Valid",
     user: req.user,
   });
+});
+
+//backend for handle n8n
+app.post("/chat", verifyToken, async (req, res) => {
+  const { session_id, message } = req.body;
+  try {
+    const response = await axios.post("http://localhost:5678/webhook/n8n", {
+      session_id,
+      message,
+    });
+    return res.json(response.data);
+  } catch (error) {
+    console.log(error.message);
+    return res.status(500).json({
+      error: "Unable to connect to n8n",
+    });
+  }
 });
 
 app.listen(8000, () => {

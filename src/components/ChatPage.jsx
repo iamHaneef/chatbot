@@ -46,8 +46,8 @@ export default function ChatPage() {
     navigate("/");
   };
 
-  // session id
-  const sessionId = getSessionId();
+  // Active conversation session
+  const [sessionId, setSessionId] = useState(() => getSessionId());
 
   // theme state (light | dark)
   const [theme, setTheme] = useState(() => {
