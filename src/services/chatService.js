@@ -53,3 +53,21 @@ export const loadConversations = async () => {
 
   return data;
 };
+
+export const deleteConversation = async (sessionId) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(
+    `http://localhost:8000/conversation/${sessionId}`,
+    {
+      method: "DELETE",
+      headers: {
+        Authorization: token,
+      },
+    },
+  );
+
+  const data = await response.json();
+
+  return data;
+};

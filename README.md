@@ -169,5 +169,7 @@ backend/
 - [x] Store AI Response
 - [x] Load Messages
 - [x] Restore After Refresh
-- [ ] Chat History
-- [ ] Delete Chat
+- [x] Chat History
+- [x] Dynamic Conversation Title
+- [x] Delete Inactive Conversation
+- [x] Delete Active Conversation

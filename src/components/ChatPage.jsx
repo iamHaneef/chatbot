@@ -8,6 +8,7 @@ import {
   sendChatMessage,
   loadConversation,
   loadConversations,
+  deleteConversation,
 } from "../services/chatService";
 
 import Header from "./Header";
@@ -70,6 +71,20 @@ export default function ChatPage() {
     setSessionId(sessionId);
   };
 
+  const handleDeleteConversation = async (deletedSessionId) => {
+    try {
+      await deleteConversation(deletedSessionId);
+
+      await fetchConversations();
+
+      if (deletedSessionId === sessionId) {
+        handleNewChat();
+      }
+    } catch (error) {
+      console.error("Failed to delete conversation:", error);
+    }
+  };
+
   // Active conversation session
   const [sessionId, setSessionId] = useState(() => getSessionId());
 
@@ -121,6 +136,7 @@ export default function ChatPage() {
           text: botReply,
         },
       ]);
+      await fetchConversations();
     } catch (error) {
       console.error("Fetch Error:", error);
 
@@ -138,6 +154,7 @@ export default function ChatPage() {
 
   console.log(conversations);
 
+  // this effect is for Load the messages of ONE or current conversation
   useEffect(() => {
     const fetchConversation = async () => {
       try {
@@ -156,18 +173,18 @@ export default function ChatPage() {
     fetchConversation();
   }, [sessionId]);
 
+  const fetchConversations = async () => {
+    try {
+      const data = await loadConversations();
+
+      setConversations(data.conversations);
+    } catch (error) {
+      console.error("Failed to load conversations:", error);
+    }
+  };
+
   //Load the All conversation list from the backend
   useEffect(() => {
-    const fetchConversations = async () => {
-      try {
-        const data = await loadConversations();
-
-        setConversations(data.conversations);
-      } catch (error) {
-        console.error("Failed to load conversations:", error);
-      }
-    };
-
     fetchConversations();
   }, []);
 
@@ -191,6 +208,7 @@ export default function ChatPage() {
       <ChatSidebar
         conversations={conversations}
         onConversationSelect={handleConversationSelect}
+        onDeleteConversation={handleDeleteConversation}
       />
 
       <ChatWindow

@@ -183,6 +183,11 @@ app.post("/chat", verifyToken, async (req, res) => {
     });
   }
 
+  //set the chat title name for every unique chat functionality
+  if (conversation.title === "New Chat" && conversation.messages.length === 0) {
+    conversation.title = message;
+  }
+
   //Now we push the message into the conversation schema:
 
   conversation.messages.push({
@@ -262,6 +267,35 @@ app.get("/conversations", verifyToken, async (req, res) => {
 
     return res.status(500).json({
       error: "Failed to load conversations",
+    });
+  }
+});
+
+// Backend API to Delete a Conversation
+app.delete("/conversation/:sessionId", verifyToken, async (req, res) => {
+  const userId = req.user.userId; //The backend determines ownership from the JWT.
+  const { sessionId } = req.params;
+
+  try {
+    const result = await Conversation.findOneAndDelete({
+      userId,
+      sessionId,
+    });
+
+    if (!result) {
+      return res.status(404).json({
+        error: "Conversation not found",
+      });
+    }
+
+    return res.json({
+      message: "Conversation deleted successfully",
+    });
+  } catch (error) {
+    console.log(error);
+
+    return res.status(500).json({
+      error: "Failed to delete conversation",
     });
   }
 });
