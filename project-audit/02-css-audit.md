@@ -30,7 +30,8 @@ Other components inherit styles implicitly without directly importing CSS files.
 Classes are grouped primarily by structural elements:
 
 *   **App Layout:** `.app` (flex container)
-*   **Header:** `.chat-header`, `.header-left`, `.header-right`, `.title`, `.subtitle`, `.theme-btn`, `.contrast-btn`
+*   **Header:** `.chat-header`, 
+`.header-left`, `.header-right`, `.title`, `.subtitle`, `.theme-btn`, `.contrast-btn`
 *   **Chat Window:** `.chat-main`, `.message-row`
 *   **Message Bubbles:** `.message-bubble`, `.user`, `.bot`
 *   **Inputs:** `.input-section`, `.input-wrapper`, `.chat-input`, `.send-btn`
