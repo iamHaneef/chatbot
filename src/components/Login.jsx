@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import "./Login.css";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -51,38 +52,50 @@ const Login = () => {
   }
 
   return (
-    <div className="box">
-      {/* <img src={require('../images/user.png')} className="old" alt="User Icon" /> */}
+    <div className="login-page">
+      <div className="login-header"></div>
 
-      <h1>Login Here</h1>
-      <form action="POST">
-        <p>Email</p>
-        <input
-          type="email"
-          // value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-          }}
-          placeholder="Enter Email"
-        />
+      <div className="login-main">
+        <div className="login-hero"></div>
 
-        <p>Password</p>
-        <input
-          type="password"
-          // value={password}
-          onChange={(e) => {
-            setPassword(e.target.value);
-          }}
-          placeholder="Enter Password"
-        />
-        <br />
+        <div className="login-card-wrapper">
+          <div className="box">
+            {/* <img src={require('../images/user.png')} className="old" alt="User Icon" /> */}
 
-        <br />
-        <input type="submit" className="last" onClick={handleSubmit} />
-        <br />
-        <br />
-        <Link to="/register">Register for a new account?</Link>
-      </form>
+            <h1>Login Here</h1>
+            <form action="POST">
+              <p>Email</p>
+              <input
+                type="email"
+                // value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                }}
+                placeholder="Enter Email"
+              />
+
+              <p>Password</p>
+              <input
+                type="password"
+                // value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                }}
+                placeholder="Enter Password"
+              />
+              <br />
+
+              <br />
+              <input type="submit" className="last" onClick={handleSubmit} />
+              <br />
+              <br />
+              <Link to="/register">Register for a new account?</Link>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div className="login-footer"></div>
     </div>
   );
 };

@@ -1,37 +1,35 @@
-# UI Implementation Prompt (Standard)
+# UI Implementation Contract
 
-Read the entire **09-login-page-specification.md** before making any changes.
+Read the entire
+09-login-page-specification.md
 
-Treat the specification as the single source of truth.
+Treat it as the only source of truth.
 
-Also use the approved UI reference image to match the intended layout, spacing, typography, hierarchy and overall visual language.
+Use the approved UI reference image to match
+layout,
+spacing,
+typography,
+visual hierarchy,
+color system,
+component structure.
 
-## Project Rules
+Project Rules
 
-- Preserve all existing React functionality.
-- Do NOT modify authentication logic.
-- Do NOT modify API calls.
-- Do NOT modify routing.
-- Do NOT modify validation.
-- Do NOT modify state management.
-- Do NOT remove existing JSX unless explicitly instructed.
-- Implement only the requested UI phase.
-- Use plain CSS only.
-- Do not use Tailwind CSS.
-- Write clean, reusable and production-ready CSS.
-- Keep CSS modular and maintainable.
-- Stop after completing the requested phase.
+- Preserve all React functionality.
+- Preserve authentication logic.
+- Preserve routing.
+- Preserve validation.
+- Preserve API calls.
+- Preserve state management.
+- Plain CSS only.
+- No Tailwind.
+- Production-ready code.
+- Do not redesign anything.
+- Stop immediately after completing the requested implementation phase.
 
-## Current Implementation Task
+After implementation:
 
-<Replace this section with the current phase request.>
-
-Example:
-
-Implement Phase 1:
-
-- Create the overall desktop layout.
-- Build the 55% Hero section.
-- Build the 45% Login section.
-- Do not style inner components yet.
-- Preserve all existing functionality.
+- Explain every modified file.
+- Explain why each change was made.
+- Mention any assumptions.
+- Wait for approval.
