@@ -62,7 +62,7 @@ const Login = () => {
           <span className="login-header-title">AI Assistant</span>
         </div>
         <div className="login-theme-toggle" aria-hidden="true">
-          <button
+          {/* <button
             type="button"
             className="login-theme-option login-theme-option--active"
           >
@@ -106,7 +106,7 @@ const Login = () => {
               />
             </svg>
             Light
-          </button>
+          </button> */}
         </div>
       </header>
 
@@ -439,7 +439,7 @@ const Login = () => {
 
       <footer className="login-footer">
         <span className="login-footer-copy">&copy; 2026 AI Assistant</span>
-        <div className="login-footer-links">
+        {/* <div className="login-footer-links">
           <a
             href="#"
             className="login-footer-link"
@@ -454,7 +454,7 @@ const Login = () => {
           >
             Privacy Policy
           </a>
-        </div>
+        </div> */}
       </footer>
     </div>
   );

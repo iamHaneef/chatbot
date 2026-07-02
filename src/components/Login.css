@@ -417,22 +417,22 @@
 
 .login-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 386px;
   background: var(--login-card-bg);
   border: 1px solid rgba(42, 42, 45, 0.45);
   border-radius: var(--login-radius-lg);
-  padding: 36px 44px;
+  padding: 33px 40px;
   box-shadow: var(--login-shadow-md);
 }
 
 .login-card-header {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .login-card-title {
   font-size: 32px;
   font-weight: 600;
-  margin: 0 0 8px;
+  margin: 0 0 7px;
   letter-spacing: -0.02em;
   color: var(--login-text-primary);
 }
@@ -453,7 +453,7 @@
 }
 
 .login-field {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .login-label {
@@ -461,7 +461,7 @@
   font-size: 14px;
   font-weight: 400;
   color: var(--login-text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .login-input-wrap {
@@ -472,7 +472,7 @@
 
 .login-input-icon {
   position: absolute;
-  left: 14px;
+  left: 13px;
   display: inline-flex;
   align-items: center;
   color: var(--login-text-secondary);
@@ -482,8 +482,8 @@
 
 .login-input {
   width: 100%;
-  height: 48px;
-  padding: 0 16px 0 44px;
+  height: 44px;
+  padding: 0 15px 0 40px;
   background: var(--login-input-bg);
   border: 1px solid var(--login-border);
   border-radius: var(--login-radius-sm);
@@ -504,12 +504,12 @@
 }
 
 .login-input--password {
-  padding-right: 44px;
+  padding-right: 40px;
 }
 
 .login-password-toggle {
   position: absolute;
-  right: 12px;
+  right: 11px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -529,7 +529,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .login-checkbox-label {
@@ -563,7 +563,7 @@
 
 .login-submit {
   width: 100%;
-  height: 48px;
+  height: 44px;
   background: var(--login-accent);
   border: none;
   border-radius: var(--login-radius-md);
@@ -573,7 +573,7 @@
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s ease, filter 0.15s ease;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .login-submit:hover {
@@ -588,8 +588,8 @@
 .login-divider {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 15px;
+  margin-bottom: 22px;
 }
 
 .login-divider-line {
@@ -689,8 +689,8 @@
   }
 
   .login-card {
-    max-width: 460px;
-    padding: 32px 36px;
+    max-width: 423px;
+    padding: 29px 33px;
   }
 
   .login-card-wrapper {
@@ -768,7 +768,7 @@
 
   .login-card {
     max-width: 100%;
-    padding: 32px 24px;
+    padding: 29px 22px;
   }
 
   .login-card-title {

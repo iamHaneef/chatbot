@@ -1,0 +1,115 @@
+@import "./Login.css";
+
+/* ── Register desktop compact variant (Login baseline unchanged) ── */
+@media (min-width: 769px) {
+  .register-card {
+    padding: 26px 40px;
+  }
+
+  .register-card-header {
+    margin-bottom: 18px;
+  }
+
+  .register-card .login-card-title {
+    margin-bottom: 5px;
+  }
+
+  .register-card .login-card-subtitle {
+    line-height: 1.4;
+  }
+
+  .register-form .login-field {
+    margin-bottom: 11px;
+  }
+
+  .register-form .login-field:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .register-form .login-label {
+    margin-bottom: 5px;
+  }
+
+  .register-form .login-input {
+    height: 40px;
+  }
+
+  .register-terms-row {
+    margin: 8px 0 10px;
+  }
+
+  .register-terms-label {
+    line-height: 1.4;
+  }
+
+  .register-submit {
+    height: 40px;
+    margin-bottom: 16px;
+  }
+
+  .register-form .login-divider {
+    gap: 13px;
+    margin-bottom: 16px;
+  }
+
+  .register-login-text {
+    margin-top: -2px;
+  }
+}
+
+/* ── Terms checkbox row ── */
+.register-terms-label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--login-text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.register-terms-label .login-checkbox {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.register-terms-label a {
+  color: var(--login-accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.register-terms-label a:hover {
+  color: var(--login-accent-hover);
+}
+
+.register-login-text {
+  text-align: center;
+  font-size: 14px;
+  color: var(--login-text-secondary);
+  margin: 0;
+}
+
+.register-login-text a {
+  color: var(--login-accent);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.register-login-text a:hover {
+  color: var(--login-accent-hover);
+}
+
+/* ── Mobile: inherit Login spacing, scroll naturally ── */
+@media (max-width: 768px) {
+  .register-form .login-field {
+    margin-bottom: 16px;
+  }
+
+  .register-terms-row {
+    margin: 18px 0 20px;
+  }
+}
