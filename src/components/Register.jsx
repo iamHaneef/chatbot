@@ -6,6 +6,7 @@ function Register() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const history = useNavigate();
   //  const [error, setError] = useState('');
   //const [name, setName] = useState('');
@@ -19,6 +20,7 @@ function Register() {
           username,
           email,
           password,
+          confirmPassword,
         })
         .then((res) => {
           if (res.data == "emptyfields") {
@@ -33,10 +35,12 @@ function Register() {
             alert("Please enter a valid email");
           } else if (res.data == "shortpassword") {
             alert("Password must be at least 6 characters");
+          } else if (res.data == "passwordnotmatch") {
+            alert("Passwords do not match");
           } else if (res.data == "exist") {
             alert("User already registered");
           } else if (res.data == "notexist") {
-            history("/chat", { state: { id: email } });
+            history("/");
           }
         })
 
@@ -79,6 +83,14 @@ function Register() {
             setPassword(e.target.value);
           }}
           placeholder="Enter Password"
+        />
+        <p>Confirm Password</p>
+        <input
+          type="password"
+          onChange={(e) => {
+            setConfirmPassword(e.target.value);
+          }}
+          placeholder="Confirm Password"
         />
         <br />
         <br />

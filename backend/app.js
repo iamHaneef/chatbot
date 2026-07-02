@@ -40,11 +40,13 @@ app.get("/", (req, res) => {
 //REGISTER PAGE
 
 app.post("/register", async (req, res) => {
+  console.log(req.body);
   const username = req.body.username?.trim();
   const email = req.body.email?.trim();
   const password = req.body.password?.trim();
+  const confirmPassword = req.body.confirmPassword?.trim();
 
-  if (!username || !email || !password) {
+  if (!username || !email || !password || !confirmPassword) {
     return res.json("emptyfields");
   }
   if (username.length < 3) {
@@ -63,6 +65,15 @@ app.post("/register", async (req, res) => {
 
   if (password.length < 6) {
     return res.json("shortpassword");
+  }
+
+  if (password !== confirmPassword) {
+    console.log({
+      password,
+      confirmPassword,
+      equal: password === confirmPassword,
+    });
+    return res.json("passwordnotmatch");
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -98,6 +109,8 @@ app.post("/register", async (req, res) => {
 // LOGIN PAGE
 
 app.post("/login", async (req, res) => {
+
+  
   const email = req.body.email?.trim();
   const password = req.body.password?.trim();
 
