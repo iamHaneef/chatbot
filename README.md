@@ -92,22 +92,6 @@ The project combines secure authentication, persistent conversation management, 
 - Production-level responsive design
 - UI polish using Cursor AI
 
-### Future Features
-
-- Conversation search
-- Attachments
-- Image upload
-- PDF upload
-- Voice messages
-- Audio support
-- Camera integration
-- AI memory
-- Web search
-- Prompt library
-- AI agents
-- Account settings
-- Profile management
-
 ---
 
 ## 🛠️ Tech Stack
