@@ -19,7 +19,7 @@ The project combines secure authentication, persistent conversation management, 
 - Automatic conversation title generation
 - Message timestamps
 - Copy message functionality
-- AI feedback actions (👍 / 👎)
+- AI feedback actions
 
 ---
 
