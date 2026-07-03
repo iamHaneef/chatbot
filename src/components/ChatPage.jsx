@@ -24,6 +24,7 @@ export default function ChatPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const username = location.state?.username || localStorage.getItem("username");
+  const email = location.state?.email || localStorage.getItem("email");
 
   //console.log(location.state);
   const initialMessages = [
@@ -136,6 +137,7 @@ export default function ChatPage() {
           text: botReply,
         },
       ]);
+      await fetchConversation();
       await fetchConversations();
     } catch (error) {
       console.error("Fetch Error:", error);
@@ -155,21 +157,21 @@ export default function ChatPage() {
   console.log(conversations);
 
   // this effect is for Load the messages of ONE or current conversation
-  useEffect(() => {
-    const fetchConversation = async () => {
-      try {
-        const data = await loadConversation(sessionId);
+  const fetchConversation = async () => {
+    try {
+      const data = await loadConversation(sessionId);
 
-        if (data.messages.length > 0) {
-          setMessages(data.messages);
-        } else {
-          setMessages(initialMessages);
-        }
-      } catch (error) {
-        console.error("Failed to load conversation:", error);
+      if (data.messages.length > 0) {
+        setMessages(data.messages);
+      } else {
+        setMessages(initialMessages);
       }
-    };
+    } catch (error) {
+      console.error("Failed to load conversation:", error);
+    }
+  };
 
+  useEffect(() => {
     fetchConversation();
   }, [sessionId]);
 
@@ -201,6 +203,7 @@ export default function ChatPage() {
         setHighContrast={setHighContrast}
         // sessionId={sessionId}
         username={username}
+        email={email}
         onLogout={handleLogout}
         onNewChat={handleNewChat}
       />
