@@ -13,7 +13,7 @@ The project combines secure authentication, persistent conversation management, 
 ### 🤖 Conversational AI
 
 - Interactive AI chat interface
-- AI responses powered by n8n workflows
+- AI responses powered by n8n workflows 
 - Session-based conversations
 - Persistent conversation history
 - Automatic conversation title generation
