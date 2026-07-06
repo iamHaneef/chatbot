@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import axios from "axios";
@@ -313,6 +314,8 @@ app.delete("/conversation/:sessionId", verifyToken, async (req, res) => {
   }
 });
 
-app.listen(8000, () => {
-  console.log("Server Running On Port 8000");
+const PORT = process.env.PORT || 8000;
+
+app.listen(PORT, () => {
+  console.log(`Server Running On Port ${PORT}`);
 });

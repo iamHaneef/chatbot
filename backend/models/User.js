@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 
-mongoose
-  .connect("mongodb://localhost:27017/chatbot")
+mongoose.connect(process.env.MONGODB_URL)
   .then(() => {
     console.log("MongoDB Connected");
     console.log("Connected DB:", mongoose.connection.name);
