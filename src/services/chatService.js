@@ -1,5 +1,5 @@
 // ✅ Get webhook URL from .env (or hardcode for local testing)
-const WEBHOOK_URL = "http://localhost:8000/chat";
+const WEBHOOK_URL = `${import.meta.env.VITE_API_URL}/chat`;
 
 export const sendChatMessage = async (sessionId, message) => {
   const token = localStorage.getItem("token");
@@ -27,7 +27,7 @@ export const loadConversation = async (sessionId) => {
   const token = localStorage.getItem("token");
 
   const response = await fetch(
-    `http://localhost:8000/conversation/${sessionId}`,
+    `${import.meta.env.VITE_API_URL}/conversation/${sessionId}`,
     {
       headers: {
         Authorization: token,
@@ -43,7 +43,7 @@ export const loadConversation = async (sessionId) => {
 export const loadConversations = async () => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch("http://localhost:8000/conversations", {
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/conversations`, {
     headers: {
       Authorization: token,
     },
@@ -58,7 +58,7 @@ export const deleteConversation = async (sessionId) => {
   const token = localStorage.getItem("token");
 
   const response = await fetch(
-    `http://localhost:8000/conversation/${sessionId}`,
+    `${import.meta.env.VITE_API_URL}/conversation/${sessionId}`,
     {
       method: "DELETE",
       headers: {

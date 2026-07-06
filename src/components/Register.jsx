@@ -19,7 +19,7 @@ function Register() {
 
     try {
       await axios
-        .post("http://localhost:8000/register", {
+        .post(`${import.meta.env.VITE_API_URL}/register`, {
           username,
           email,
           password,
