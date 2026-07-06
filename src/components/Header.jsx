@@ -3,46 +3,51 @@ export default function Header({
   setTheme,
   highContrast,
   setHighContrast,
-  email,
-  username,
   onLogout,
   onNewChat,
 }) {
   return (
     <header className="chat-header">
-      <div className="header-left">
-        <div className="title">AI ASSISTANT</div>
-        <div className="title">{username}</div>
-        <div className="title">{email}</div>
-        {/* <div className="subtitle">Session: {sessionId.slice(0, 8)}...</div> */}
-      </div>
+      <div className="header-spacer" />
 
-      {/* Theme controls */}
       <div className="header-right">
-        {/* NEW CHAT */}
-        <button className="theme-btn" onClick={onNewChat}>
+        <button className="header-btn" onClick={onNewChat}>
+          <span className="header-btn-icon" aria-hidden="true">
+            +
+          </span>
           New Chat
         </button>
 
-        {/* LOG OUT */}
-        <button className="theme-btn" onClick={onLogout}>
+        <button className="header-btn" onClick={onLogout}>
+          <span className="header-btn-icon" aria-hidden="true">
+            ⎋
+          </span>
           Logout
         </button>
+
         <button
           title="Toggle high contrast"
           onClick={() => setHighContrast((s) => !s)}
-          className={`contrast-btn ${highContrast ? "active" : ""}`}
+          className={`header-btn contrast-btn ${highContrast ? "active" : ""}`}
         >
-          {highContrast ? "⚡ Contrast" : "⚡"}
+          <span className="header-btn-icon" aria-hidden="true">
+            ⚡
+          </span>
+          Contrast
         </button>
 
-        {/* Theme toggle */}
         <button
           title="Toggle dark mode"
           onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-          className="theme-btn"
+          className="header-btn theme-toggle-btn"
         >
-          {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
+          <span className="header-btn-icon" aria-hidden="true">
+            {theme === "dark" ? "🌙" : "☀️"}
+          </span>
+          {theme === "dark" ? "Dark" : "Light"}
+          <span className="header-btn-chevron" aria-hidden="true">
+            ▾
+          </span>
         </button>
       </div>
     </header>

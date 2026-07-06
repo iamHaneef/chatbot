@@ -4,12 +4,10 @@ export default function ChatInput({
   handleKeyPress,
   sendMessage,
   loading,
-  theme,
-  highContrast,
 }) {
   return (
     <div className="input-section">
-      <div className="input-wrapper">
+      <div className="composer">
         <input
           type="text"
           placeholder="Type your message..."
@@ -18,15 +16,16 @@ export default function ChatInput({
           onKeyDown={handleKeyPress}
           className="chat-input"
         />
-        <button onClick={sendMessage} disabled={loading} className="send-btn">
+        <button
+          onClick={sendMessage}
+          disabled={loading}
+          className="send-btn"
+        >
+          <span className="send-btn-icon" aria-hidden="true">
+            ➤
+          </span>
           Send
         </button>
-      </div>
-
-      {/* small hint about current mode */}
-      <div className="mode-info">
-        Mode: <span>{theme === "dark" ? "Dark" : "Light"}</span>
-        {highContrast ? " • High Contrast" : ""}
       </div>
     </div>
   );

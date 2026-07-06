@@ -196,41 +196,45 @@ export default function ChatPage() {
 
   return (
     <div className={`app ${theme} ${highContrast ? "high-contrast" : ""}`}>
-      <Header
-        theme={theme}
-        setTheme={setTheme}
-        highContrast={highContrast}
-        setHighContrast={setHighContrast}
-        // sessionId={sessionId}
-        username={username}
-        email={email}
-        onLogout={handleLogout}
-        onNewChat={handleNewChat}
-      />
-
       <ChatSidebar
         conversations={conversations}
+        sessionId={sessionId}
+        username={username}
+        email={email}
         onConversationSelect={handleConversationSelect}
         onDeleteConversation={handleDeleteConversation}
+        onNewChat={handleNewChat}
+        onLogout={handleLogout}
       />
 
-      <ChatWindow
-        messages={messages}
-        loading={loading}
-        theme={theme}
-        highContrast={highContrast}
-        chatEndRef={chatEndRef}
-      />
+      <div className="chat-area">
+        <Header
+          theme={theme}
+          setTheme={setTheme}
+          highContrast={highContrast}
+          setHighContrast={setHighContrast}
+          onLogout={handleLogout}
+          onNewChat={handleNewChat}
+        />
 
-      <ChatInput
-        input={input}
-        setInput={setInput}
-        handleKeyPress={handleKeyPress}
-        sendMessage={sendMessage}
-        loading={loading}
-        theme={theme}
-        highContrast={highContrast}
-      />
+        <ChatWindow
+          messages={messages}
+          loading={loading}
+          theme={theme}
+          highContrast={highContrast}
+          chatEndRef={chatEndRef}
+        />
+
+        <ChatInput
+          input={input}
+          setInput={setInput}
+          handleKeyPress={handleKeyPress}
+          sendMessage={sendMessage}
+          loading={loading}
+          theme={theme}
+          highContrast={highContrast}
+        />
+      </div>
     </div>
   );
 }

@@ -33,6 +33,8 @@ const Login = () => {
             localStorage.setItem("email", res.data.email);
             localStorage.setItem("token", res.data.token);
 
+            
+
             history("/chat", {
               state: {
                 username: res.data.username,
