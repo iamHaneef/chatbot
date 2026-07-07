@@ -100,7 +100,7 @@ export default function ChatPage() {
   });
 
   useEffect(() => {
-    // apply or remove 'dark' class on root html/body wrapper
+    // apply or remove 'dark' class on root html/body 
     const root = document.documentElement;
     if (theme === "dark") {
       root.classList.add("dark");
