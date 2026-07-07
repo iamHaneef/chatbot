@@ -16,6 +16,8 @@
 
 https://ai-assistant-version1.netlify.app/
 
+Website URL : https://app.netlify.com/teams/iamhaneef/projects
+
 **Purpose**
 
 - React Application
@@ -38,6 +40,8 @@ VITE_API_URL=https://ai-chat-agent-cjg7.onrender.com
 **Production URL**
 
 https://ai-chat-agent-cjg7.onrender.com
+
+Website URL : https://dashboard.render.com/web/srv-d95pptb4g1os73a3jo3g
 
 **Purpose**
 
@@ -69,6 +73,8 @@ N8N_WEBHOOK_URL=https://primary-production-b07c4.up.railway.app/webhook/n8n
 mongodb+srv://muhamadhaneefofficial_db_user:g0RBrIlZTMh3GdlY@cluster0.muuawuf.mongodb.net/chatbot?retryWrites=true&w=majority&appName=Cluster0
 ```
 
+Website URL : https://cloud.mongodb.com/v2/66ae6317452b1d622c875762#/overview
+
 **Purpose**
 
 - Users
@@ -87,7 +93,7 @@ https://primary-production-b07c4.up.railway.app
 
 **Webhook URL**
 
-https://primary-production-b07c4.up.railway.app/webhook/n8n
+https://primary-production-b07c4.up.railway.app/home/workflows
 
 **Purpose**
 
