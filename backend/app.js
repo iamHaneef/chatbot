@@ -212,7 +212,7 @@ app.post("/chat", verifyToken, async (req, res) => {
   await conversation.save();
 
   try {
-    const response = await axios.post("http://localhost:5678/webhook/n8n", {
+    const response = await axios.post(process.env.N8N_WEBHOOK_URL, {
       session_id,
       message,
     });
