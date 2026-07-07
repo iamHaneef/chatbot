@@ -8,7 +8,7 @@ The application provides secure user authentication, persistent conversation man
 
 ## 🌐 Live Demo
 
-**Application:** https://ai-assistant-version1.netlify.app/chat
+**Application:** https://ai-assistant-version1.netlify.app/
 
 ---
 
