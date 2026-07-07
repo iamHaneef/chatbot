@@ -110,8 +110,6 @@ app.post("/register", async (req, res) => {
 // LOGIN PAGE
 
 app.post("/login", async (req, res) => {
-
-  
   const email = req.body.email?.trim();
   const password = req.body.password?.trim();
 
@@ -212,10 +210,14 @@ app.post("/chat", verifyToken, async (req, res) => {
   await conversation.save();
 
   try {
+    console.log("Calling:", process.env.N8N_WEBHOOK_URL);
+
     const response = await axios.post(process.env.N8N_WEBHOOK_URL, {
       session_id,
       message,
     });
+
+    console.log("Returned:", response.data);
 
     const botReply = response.data.output || "🤖 (No reply from n8n)";
 
@@ -226,9 +228,25 @@ app.post("/chat", verifyToken, async (req, res) => {
 
     await conversation.save();
 
+    console.log("Bot reply saved");
+
     return res.json(response.data);
   } catch (error) {
-    console.log(error.message);
+    console.error("========== CHAT ERROR ==========");
+
+    console.error("Message:", error.message);
+
+    if (error.response) {
+      console.error("Response Status:", error.response.status);
+      console.error("Response Data:", error.response.data);
+    }
+
+    if (error.request) {
+      console.error("Request exists but no response received");
+    }
+
+    console.error(error.stack);
+
     return res.status(500).json({
       error: "Unable to connect to n8n",
     });
