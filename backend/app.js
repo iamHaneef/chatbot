@@ -195,7 +195,7 @@ app.post("/chat", verifyToken, async (req, res) => {
     });
   }
 
-  //set the chat title name for every unique chat functionality
+  //set the chat title name for every unique chats
   if (conversation.title === "New Chat" && conversation.messages.length === 0) {
     conversation.title = message;
   }
