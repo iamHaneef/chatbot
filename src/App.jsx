@@ -4,6 +4,8 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import ChatPage from "./components/ChatPage";
 
+//main app nav route
+
 function App() {
   return (
     <BrowserRouter>
