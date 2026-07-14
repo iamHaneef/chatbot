@@ -89,9 +89,9 @@ export default function ChatPage() {
   // Active conversation session
   const [sessionId, setSessionId] = useState(() => getSessionId());
 
-  // theme state (light | dark)
+  // theme state (dark | light)
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem(THEME_KEY) || "light";
+    return localStorage.getItem(THEME_KEY) || "dark";
   });
 
   // high contrast state (boolean)
@@ -100,7 +100,7 @@ export default function ChatPage() {
   });
 
   useEffect(() => {
-    // apply or remove 'dark' class on root html/body 
+    // apply or remove 'dark' class on root html/body
     const root = document.documentElement;
     if (theme === "dark") {
       root.classList.add("dark");
