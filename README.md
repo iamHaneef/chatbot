@@ -17,13 +17,24 @@ The application provides secure user authentication, persistent conversation man
 
 Authenticate users securely using JWT-based authentication.
 
+
+![Login Page](./src/docs/images/login_page.png)
+
+---
+
 ### ✨ Create Account
 
 Create a new AI Assistant account with built-in validation.
 
+![Register Page](/src/docs/images/register_page.png)
+
+---
+
 ### 🤖 AI Conversation Workspace
 
 Modern AI chat interface with persistent conversations and real-time responses.
+
+![Chat Interface](./src/docs/images/chat_page.png)
 
 ---
 
