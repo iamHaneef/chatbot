@@ -11,6 +11,21 @@ The application provides secure user authentication, persistent conversation man
 **Application:** https://ai-assistant-version1.netlify.app/
 
 ---
+## 📸 Application Preview
+
+### 🔑 Secure Login
+
+Authenticate users securely using JWT-based authentication.
+
+### ✨ Create Account
+
+Create a new AI Assistant account with built-in validation.
+
+### 🤖 AI Conversation Workspace
+
+Modern AI chat interface with persistent conversations and real-time responses.
+
+---
 
 ## 🚀 Features
 
@@ -133,7 +148,7 @@ CHATBOT/
 
 ---
 
-# 📈 Development Roadmap
+# ✅ Implemented Modules
 
 ## ✅ Phase 1 — Authentication & Security
 
