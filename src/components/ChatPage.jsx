@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import "../App.css";
+import "./ChatPage.css";
 
 import { getSessionId, createNewSession } from "../utils/session";
 

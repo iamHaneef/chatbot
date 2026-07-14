@@ -1,3 +1,5 @@
+import "./TypingIndicator.css";
+
 export default function TypingIndicator() {
   return (
     <div className="message-row bot typing-row">

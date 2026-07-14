@@ -1,3 +1,4 @@
+import "./MessageBubble.css";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { formatTimestamp } from "../utils/formatTimestamp";

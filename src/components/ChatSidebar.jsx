@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./ChatSidebar.css";
 import { formatTimestamp } from "../utils/formatTimestamp";
 
 export default function ChatSidebar({

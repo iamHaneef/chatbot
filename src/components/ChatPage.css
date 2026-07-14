@@ -1,0 +1,45 @@
+/* --------------------------------------------------
+   app
+   -------------------------------------------------- */
+
+.app {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.app.dark {
+  background: linear-gradient(165deg, #080808 0%, #0d0d0d 45%, #0a0a0a 100%);
+  color: #ffffff;
+}
+
+.app.light {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: transparent;
+}
+
+@media (max-width: 480px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .chat-area {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+}

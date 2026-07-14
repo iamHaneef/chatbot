@@ -1,0 +1,122 @@
+/* --------------------------------------------------
+   header
+   -------------------------------------------------- */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding: 0.875rem 2rem;
+  min-height: 64px;
+  border-bottom: 1px solid transparent;
+}
+
+.app.dark .chat-header {
+  background: linear-gradient(180deg, #0c0c0c 0%, #0a0a0a 100%);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.app.light .chat-header {
+  background-color: #ffffff;
+  border-bottom-color: #e4e4e7;
+}
+
+.header-spacer {
+  flex: 1;
+}
+
+/* --------------------------------------------------
+   navigation
+   -------------------------------------------------- */
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.5625rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: transparent;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.app.dark .header-btn {
+  color: #c8c8c8;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app.light .header-btn {
+  color: #3f3f46;
+  border: 1px solid #d4d4d8;
+}
+
+.header-btn:hover {
+  opacity: 1;
+}
+
+.app.dark .header-btn:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-soft);
+}
+
+.app.light .header-btn:hover {
+  background-color: #f4f4f5;
+}
+
+.header-btn-icon {
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.header-btn-chevron {
+  font-size: 0.625rem;
+  opacity: 0.6;
+  margin-left: 0.125rem;
+}
+
+.contrast-btn.active {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background-color: var(--accent-muted) !important;
+  box-shadow: 0 0 16px var(--accent-glow) !important;
+}
+
+@media (max-width: 768px) {
+  .header-right {
+    gap: 0.375rem;
+  }
+
+  .header-btn {
+    padding: 0.4375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-header {
+    padding: 0.5rem 0.75rem;
+    min-height: 48px;
+  }
+
+  .header-btn span:not(.header-btn-icon) {
+    display: none;
+  }
+
+  .header-btn-chevron {
+    display: none;
+  }
+}

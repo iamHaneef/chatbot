@@ -1,0 +1,63 @@
+.typing-row {
+  margin-bottom: 2rem;
+}
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  font-size: 0.8125rem;
+}
+
+.app.dark .typing-indicator {
+  background: linear-gradient(
+    165deg,
+    rgba(38, 38, 38, 0.95) 0%,
+    rgba(28, 28, 28, 0.98) 100%
+  );
+  color: #8e8e8e;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: var(--shadow-soft);
+}
+
+.app.light .typing-indicator {
+  background-color: #ffffff;
+  color: #71717a;
+  border: 1px solid #e4e4e7;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.typing-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  opacity: 0.5;
+  animation: typing-bounce 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
