@@ -1,5 +1,7 @@
 # AI Conversation Platform
 
+🚀 **Version 1.0.0**
+
 A full-stack AI conversation platform built with **React**, **Express.js**, **MongoDB Atlas**, and **n8n**.
 
 The application provides secure user authentication, persistent conversation management, AI-powered responses, and a modern chat experience through a production-ready MERN architecture.
@@ -8,7 +10,9 @@ The application provides secure user authentication, persistent conversation man
 
 ## 🌐 Live Demo
 
-**Application:** https://ai-assistant-version1.netlify.app/
+🔗 **Live Application**
+
+https://ai-assistant-version1.netlify.app/
 
 ---
 ## 📸 Application Preview
@@ -18,7 +22,7 @@ The application provides secure user authentication, persistent conversation man
 Authenticate users securely using JWT-based authentication.
 
 
-![Login Page](./src/docs/images/login_page.png)
+![Login Page](src/docs/images/login_page.png)
 
 ---
 
@@ -26,7 +30,7 @@ Authenticate users securely using JWT-based authentication.
 
 Create a new AI Assistant account with built-in validation.
 
-![Register Page](/src/docs/images/register_page.png)
+![Register Page](src/docs/images/register_page.png)
 
 ---
 
@@ -34,7 +38,7 @@ Create a new AI Assistant account with built-in validation.
 
 Modern AI chat interface with persistent conversations and real-time responses.
 
-![Chat Interface](./src/docs/images/chat_page.png)
+![Chat Interface](src/docs/images/chat_page.png)
 
 ---
 
@@ -139,8 +143,6 @@ Express.js API (Render)
 CHATBOT/
 ├── backend/
 │   ├── models/
-│   ├── middleware/
-│   ├── routes/
 │   ├── app.js
 │   └── package.json
 │
@@ -204,17 +206,20 @@ CHATBOT/
 # 🚀 Future Enhancements
 
 - Conversation Search
+- Conversation Rename
 - File & Image Upload
 - Voice Messages
 - AI Memory
-- Web Search
+- Web Search Integration
 - Multi-Agent Support
 - Prompt Library
-- User Settings
-- Profile Management
 
 ---
 
 # 📄 License
 
 This project is developed for learning, portfolio, and educational purposes.
+
+---
+
+Built as a production-oriented MERN application to demonstrate full-stack development, secure authentication, AI workflow integration, and modern UI architecture.
