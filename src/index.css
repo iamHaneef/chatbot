@@ -2,9 +2,5 @@ html,
 body,
 #root {
   height: 100%;
-  overflow: hidden;
-}
-
-body {
-  background-color: #0a0a0a;
+  overflow-y: auto;
 }
