@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { createNewSession } from "../utils/session";
 import "./Login.css";
 
 const Login = () => {
@@ -33,7 +34,8 @@ const Login = () => {
             localStorage.setItem("email", res.data.email);
             localStorage.setItem("token", res.data.token);
 
-            
+            // Create a fresh chat session for every successful login
+            createNewSession();
 
             history("/chat", {
               state: {
