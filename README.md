@@ -12,15 +12,15 @@ The application provides secure user authentication, persistent conversation man
 
 🔗 **Live Application**
 
-https://ai-assistant-version1.netlify.app/
+https://aile-mark-1.netlify.app/
 
 ---
+
 ## 📸 Application Preview
 
 ### 🔑 Secure Login
 
 Authenticate users securely using JWT-based authentication.
-
 
 ![Login Page](src/docs/images/login_page.png)
 
