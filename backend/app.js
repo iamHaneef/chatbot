@@ -38,6 +38,15 @@ app.get("/", (req, res) => {
   res.send("Backend Running");
 });
 
+//for cron job server continuous running at backend
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "AI Assistant Backend",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 //REGISTER PAGE
 
 app.post("/register", async (req, res) => {
