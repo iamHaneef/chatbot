@@ -37,25 +37,6 @@ It demonstrates how modern AI applications can be built using industry-standard 
 
 ---
 
-## 📑 Table of Contents
-
-- About
-- Live Demo
-- Features
-- Screenshots
-- Tech Stack
-- Architecture
-- API
-- Installation
-- Environment Variables
-- Project Modules
-- Design Decisions
-- Challenges
-- Lessons Learned
-- License
-
----
-
 # ✨ Key Highlights
 
 - 🔐 JWT Authentication & Protected Routes
@@ -340,13 +321,13 @@ npm run dev
 
 # ✅ Project Modules
 
-## Phase 1 — Authentication
+### Phase 1 — Authentication
 
-## Phase 2 — Conversation System
+### Phase 2 — Conversation System
 
-## Phase 3 — User Interface
+### Phase 3 — User Interface
 
-## Phase 4 — Deployment
+### Phase 4 — Deployment
 
 ---
 
