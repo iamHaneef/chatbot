@@ -6,11 +6,13 @@
 
 <p align="center">
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![Express](https://img.shields.io/badge/Express.js-Backend-000000?logo=express)
-![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb)
-![JWT](https://img.shields.io/badge/Auth-JWT-orange)
-![License](https://img.shields.io/badge/License-MIT-blue)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Express](https://img.shields.io/badge/Express.js-Backend-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-AI_Workflow-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
+
+</p>
 
 </p>
 
