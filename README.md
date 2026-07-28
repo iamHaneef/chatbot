@@ -1,7 +1,9 @@
 # 🤖 Aile - Mark 1
 
 <p align="center">
-  <b>An AI-powered conversational assistant built with the MERN stack, featuring secure authentication, persistent conversation history, and workflow-driven responses using n8n.</b>
+  <p align="center">
+An AI-powered conversational assistant built with the MERN stack, featuring secure authentication, persistent conversation history, and workflow-driven responses using n8n. The workflow architecture allows the underlying AI provider to be swapped or extended without changing the application code.
+</p>
 </p>
 
 <p align="center">
@@ -15,11 +17,13 @@
 
 ---
 
-# 🚀 Live Demo
+🌐 Frontend
 
-🌐 **Frontend**
+[🚀 Live Demo](https://aile-mark-1.netlify.app)
 
-https://aile-mark-1.netlify.app/
+⚙️ Backend API
+
+[🔗 Render API](https://ai-chat-agent-cjg7.onrender.com)
 
 ---
 
@@ -47,6 +51,25 @@ This project goes beyond that by implementing:
 - Responsive user interface
 
 The goal was to gain practical experience building a scalable full-stack AI application that resembles the architecture of modern AI assistants.
+
+---
+
+## 📑 Table of Contents
+
+- About
+- Live Demo
+- Features
+- Screenshots
+- Tech Stack
+- Architecture
+- API
+- Installation
+- Environment Variables
+- Project Modules
+- Design Decisions
+- Challenges
+- Lessons Learned
+- License
 
 ---
 
@@ -191,17 +214,22 @@ Modern AI chat interface with persistent conversation history.
 # 🏗️ System Architecture
 
 ```text
-                Users
-                   │
-                   ▼
-        React + Vite (Netlify)
-                   │
-                   ▼
-        Express.js API (Render)
-            │               │
-            │               │
-            ▼               ▼
-     MongoDB Atlas      n8n Workflow
+                ┌────────────────────┐
+                │       Browser      │
+                └─────────┬──────────┘
+                          │
+                          ▼
+              React + Vite Frontend
+                     (Netlify)
+                          │
+                REST API (Axios)
+                          │
+                          ▼
+                Express.js Backend
+                     (Render)
+                  ┌───────┴────────┐
+                  ▼                ▼
+          MongoDB Atlas      n8n Workflow
 ```
 
 ---
@@ -209,7 +237,7 @@ Modern AI chat interface with persistent conversation history.
 # 📂 Project Structure
 
 ```text
-CHATBOT/
+AILE-MARK-1/
 
 ├── backend/
 │   ├── controllers/
@@ -264,9 +292,11 @@ DELETE /api/conversations/:sessionId
 ```env
 PORT=8000
 
-MONGODB_URI=mongodb+srv://muhamadhaneefofficial_db_user:g0RBrIlZTMh3GdlY@cluster0.muuawuf.mongodb.net/chatbot?retryWrites=true&w=majority&appName=Cluster0
+MONGODB_URI=<your_mongodb_connection_string>
 
-N8N_WEBHOOK_URL=https://primary-production-b07c4.up.railway.app/webhook/n8n
+JWT_SECRET=<your_jwt_secret>
+
+N8N_WEBHOOK_URL=<your_n8n_webhook_url>
 ```
 
 ---
@@ -274,7 +304,7 @@ N8N_WEBHOOK_URL=https://primary-production-b07c4.up.railway.app/webhook/n8n
 ## Frontend
 
 ```env
-VITE_API_URL=https://ai-chat-agent-cjg7.onrender.com
+VITE_API_URL=<your_backend_api_url>
 ```
 
 ---
@@ -407,4 +437,4 @@ This project is intended for learning, portfolio, and educational purposes.
 
 **Haneef**
 
-If you found this project helpful or interesting, consider giving it a ⭐ to support the project.
+⭐ Star this repository if you found it useful!
