@@ -263,13 +263,12 @@ DELETE /api/conversations/:sessionId
 ## Backend
 
 ```env
-PORT=
+PORT=8000
 
-MONGODB_URI=
+MONGODB_URI=mongodb+srv://muhamadhaneefofficial_db_user:g0RBrIlZTMh3GdlY@cluster0.muuawuf.mongodb.net/chatbot?retryWrites=true&w=majority&appName=Cluster0
 
-JWT_SECRET=
 
-N8N_WEBHOOK_URL=
+N8N_WEBHOOK_URL=https://primary-production-b07c4.up.railway.app/webhook/n8n
 ```
 
 ---
@@ -400,21 +399,6 @@ Through this project, I strengthened my understanding of:
 
 ---
 
-# 🗺️ Roadmap
-
-- [ ] Conversation Search
-- [ ] Conversation Rename
-- [ ] AI Memory
-- [ ] File Upload
-- [ ] Image Upload
-- [ ] Voice Messages
-- [ ] Streaming Responses
-- [ ] Web Search
-- [ ] RAG Integration
-- [ ] Multi-Agent Support
-
----
-
 # 📄 License
 
 This project is intended for learning, portfolio, and educational purposes.
@@ -423,6 +407,6 @@ This project is intended for learning, portfolio, and educational purposes.
 
 # 👨‍💻 Author
 
-**Muhamad Haneef J**
+** Haneef **
 
 If you found this project helpful or interesting, consider giving it a ⭐ to support the project.
