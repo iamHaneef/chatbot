@@ -37,23 +37,6 @@ It demonstrates how modern AI applications can be built using industry-standard 
 
 ---
 
-# 💡 Why I Built This
-
-Most beginner chatbot projects simply send prompts to an AI API.
-
-This project goes beyond that by implementing:
-
-- Secure authentication
-- Persistent user conversations
-- Protected backend APIs
-- Workflow-driven AI integration
-- Production deployment
-- Responsive user interface
-
-The goal was to gain practical experience building a scalable full-stack AI application that resembles the architecture of modern AI assistants.
-
----
-
 ## 📑 Table of Contents
 
 - About
@@ -359,46 +342,11 @@ npm run dev
 
 ## Phase 1 — Authentication
 
-- JWT Authentication
-- Password Hashing
-- Protected Routes
-- Login & Registration
-
----
-
 ## Phase 2 — Conversation System
-
-- Conversation Storage
-- Persistent History
-- Session Management
-- Conversation Ownership
-
----
 
 ## Phase 3 — User Interface
 
-- Responsive Design
-- Sidebar
-- Themes
-- Message Actions
-
----
-
 ## Phase 4 — Deployment
-
-- MongoDB Atlas
-- Render
-- Railway
-- Netlify
-
----
-
-# 💭 Design Decisions
-
-- JWT was selected for stateless authentication.
-- MongoDB stores conversations because document databases naturally model chat histories.
-- n8n separates AI workflow orchestration from application logic.
-- Conversation titles are automatically generated from the first user message to improve usability.
 
 ---
 
