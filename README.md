@@ -285,7 +285,7 @@ VITE_API_URL=https://ai-chat-agent-cjg7.onrender.com
 ## Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/iamHaneef/aile-mark-1.git
 ```
 
 ---
