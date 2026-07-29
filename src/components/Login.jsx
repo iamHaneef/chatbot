@@ -63,7 +63,7 @@ const Login = () => {
           <span className="login-logo-emoji" aria-hidden="true">
             ✦
           </span>
-          <span className="login-header-title">AI Assistant</span>
+          <span className="login-header-title">AILE</span>
         </div>
         <div className="login-theme-toggle" aria-hidden="true">
           {/* <button

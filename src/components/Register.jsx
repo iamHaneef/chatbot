@@ -63,7 +63,7 @@ function Register() {
           <span className="login-logo-emoji" aria-hidden="true">
             ✦
           </span>
-          <span className="login-header-title">AI Assistant</span>
+          <span className="login-header-title">AILE</span>
         </div>
         <div className="login-theme-toggle" aria-hidden="true">
           {/* <button
@@ -442,7 +442,10 @@ function Register() {
               </div>
 
               <div className="login-field">
-                <label className="login-label" htmlFor="register-confirm-password">
+                <label
+                  className="login-label"
+                  htmlFor="register-confirm-password"
+                >
                   Confirm Password
                 </label>
                 <div className="login-input-wrap">
@@ -582,7 +585,7 @@ function Register() {
 
       <footer className="login-footer">
         <span className="login-footer-copy">&copy; 2026 AI Assistant</span>
-          {/* <div className="login-footer-links">
+        {/* <div className="login-footer-links">
             <a
               href="#"
               className="login-footer-link"

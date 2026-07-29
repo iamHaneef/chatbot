@@ -22,12 +22,12 @@ export default function ChatSidebar({
           <span className="sidebar-logo" aria-hidden="true">
             ✦
           </span>
-          <span className="sidebar-product-name">AI Assistant</span>
+          <span className="sidebar-product-name">AILE</span>
         </div>
       </div>
 
       <button className="sidebar-new-chat-btn" onClick={onNewChat}>
-        <span className="sidebar-new-chat-icon" aria-hidden="true" >
+        <span className="sidebar-new-chat-icon" aria-hidden="true">
           +
         </span>
         New Chat
