@@ -11,7 +11,7 @@ import {
   deleteConversation,
 } from "../services/chatService";
 
-import Header from "./Header";
+import Header from "./Header";  
 import ChatWindow from "./ChatWindow";
 import ChatInput from "./ChatInput";
 import ChatSidebar from "./ChatSidebar";
